@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>CryptoMX Pro Exchange</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+
+<body data-theme="dark">
+  <div class="app">
+    <header class="top-bar">
+      <button class="brand" type="button" data-screen="home">
+        <i class="fa-solid fa-cubes-stacked"></i>
+        <span>CryptoMX</span>
+      </button>
+
+      <div class="top-center">
+        <nav class="top-menu">
+          <button class="top-menu-item active" id="btn-exchange" type="button" data-screen="home">
+            Exchange
+          </button>
+
+          <button class="top-menu-item" id="btn-wallet" type="button" data-screen="wallet">
+            Wallet
+          </button>
+        </nav>
+
+        <span class="small-muted">Spot · Sandbox Regulado CNBV</span>
+      </div>
+
+      <div class="top-right">
+        <button class="icon-btn" id="theme-toggle" type="button" title="Cambiar tema">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <button class="icon-btn" id="btn-notifications" type="button" title="Notificaciones">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge" id="notif-count">3</span>
+        </button>
+
+        <button class="icon-btn" id="btn-chatbot" type="button" title="Soporte en línea">
+          <i class="fa-solid fa-headset"></i>
+        </button>
+
+        <button class="btn-primary btn-small" id="btn-login-open" type="button">
+          Iniciar sesión
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen screen-active">
+        <section class="section search-section">
+          <div class="search-row">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar token por nombre o símbolo (ej. Bitcoin, SOL, ADA)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="portfolio-card">
+            <div class="portfolio-header">
+              <div>
+                <button class="portfolio-label" id="toggle-currency" type="button">
+                  Balance Total Estimado
+                  <span class="mode-pill" id="currency-pill">USD</span>
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+
+                <div class="portfolio-value" id="portfolio-value">$2,000.00 USDT</div>
+              </div>
+
+              <div class="pnl-wrapper">
+                <span class="small-muted">PnL Diario (24h)</span>
+                <div class="pnl positive" id="pnl-pill">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                  <span id="pnl-value">+0.00%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="portfolio-sub">
+              <span><i class="fa-solid fa-shield-halved"></i> Fondos Simulados Sandbox</span>
+              <span>Tipo de Cambio Fijo: 1 USD = $18.00 MXN</span>
+            </div>
+
+            <div class="card-offer">
+              <div>
+                <h3><i class="fa-solid fa-credit-card"></i> Tarjeta CryptoMX Visa®</h3>
+                <p>
+                  Solicita tu tarjeta física o digital sin anualidad y gasta tus criptoactivos
+                  directamente en México.
+                </p>
+              </div>
+
+              <button class="btn-dark" type="button" data-screen="card">
+                Pedir tarjeta <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <div class="quick-actions">
+              <button class="quick-btn" type="button" data-screen="deposit">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Depositar</span>
+              </button>
+
+              <button class="quick-btn" type="button" data-screen="convert">
+                <i class="fa-solid fa-shuffle"></i>
+                <span>Convertir</span>
+              </button>
+
+              <button class="quick-btn" type="button" data-screen="earn">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Earn Passive</span>
+              </button>
+
+              <button class="quick-btn" type="button" data-screen="withdraw">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Retirar Fiat</span>
+              </button>
+
+              <button class="quick-btn" type="button" data-screen="more">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Más</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-title">
+          <span><i class="fa-solid fa-chart-pie"></i> Central de Mercados en Tiempo Real</span>
+          <span class="small-muted" id="market-subtitle">Cargando datos de mercado...</span>
+        </div>
+
+        <section class="section">
+          <div class="tabs" id="market-tabs">
+            <button class="tab active" type="button" data-tab="favorites">Favoritas</button>
+            <button class="tab" type="button" data-tab="hot">Hot (Volumen)</button>
+            <button class="tab" type="button" data-tab="new">Nuevas En Listado</button>
+            <button class="tab" type="button" data-tab="gainers">Top Ganadoras</button>
+            <button class="tab" type="button" data-tab="futures">Futuros Disponibles</button>
+            <button class="tab" type="button" data-tab="alpha">Proyectos Alpha</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="coins-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Moneda</th>
+                  <th class="text-right">Precio Actual</th>
+                  <th class="text-right">Var. 24h</th>
+                  <th class="text-right">Capitalización</th>
+                </tr>
+              </thead>
+              <tbody id="coins-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="section-title terminal-title">
+          <span><i class="fa-solid fa-laptop-code"></i> Terminal de Operaciones Spot</span>
+          <span class="small-muted">Simulación de órdenes de mercado inmediata</span>
+        </div>
+
+        <section class="section terminal-section">
+          <div class="detail-layout">
+            <div class="detail-main">
+              <div class="detail-header">
+                <div>
+                  <h2 id="detail-title">BTC/USDT</h2>
+                  <p class="small-muted" id="detail-coin-name">Bitcoin · Feed de Precios Activo</p>
+                </div>
+
+                <div class="ticker-metrics">
+                  <span class="small-muted">Precio Mkt:</span>
+                  <strong id="ticker-live-price">--</strong>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <iframe
+                  id="tv-iframe"
+                  title="TradingView BTCUSDT"
+                  src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_123&symbol=BINANCE:BTCUSDT&interval=60&hidesidetoolbar=1&symboledit=0&hidevolume=0&hidetoptoolbar=1&hidelegend=1&theme=dark"
+                ></iframe>
+              </div>
+            </div>
+
+            <aside class="detail-sidebar">
+              <div class="trade-box">
+                <div class="trade-tabs">
+                  <button class="trade-tab active" id="tab-buy" type="button" data-order-mode="BUY">
+                    Comprar
+                  </button>
+
+                  <button class="trade-tab" id="tab-sell" type="button" data-order-mode="SELL">
+                    Vender
+                  </button>
+                </div>
+
+                <div class="balance-row small-muted">
+                  <span>Disponible:</span>
+                  <span id="trade-available-balance">0.00 USDT</span>
+                </div>
+
+                <div class="input-group">
+                  <label for="trade-price-input">Precio de Ejecución</label>
+                  <input type="text" id="trade-price-input" readonly value="Mercado" />
+                </div>
+
+                <div class="input-group">
+                  <label for="trade-amount-input">Cantidad a operar</label>
+                  <div class="input-with-token">
+                    <input type="number" id="trade-amount-input" step="any" placeholder="0.00" />
+                    <span id="trade-token-symbol">BTC</span>
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label for="trade-total-usd">Total Estimado</label>
+                  <div class="input-with-token">
+                    <input type="text" id="trade-total-usd" readonly value="0.00" />
+                    <span>USDT</span>
+                  </div>
+                </div>
+
+                <button class="btn-buy full" id="btn-execute-order" type="button">
+                  Ejecutar Compra Mercado
+                </button>
+
+                <div id="trade-alert-message" class="alert-box hidden"></div>
+              </div>
+
+              <div class="order-book">
+                <div class="order-row header">
+                  <span>Precio (USDT)</span>
+                  <span>Tamaño</span>
+                </div>
+
+                <div class="order-list asks" id="asks-body"></div>
+                <div class="order-book-mid" id="order-book-mid-price">--</div>
+                <div class="order-list bids" id="bids-body"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <div class="section-title">
+          <span><i class="fa-regular fa-newspaper"></i> Feed de Noticias Especializadas e Investing Global</span>
+        </div>
+
+        <section class="section news-grid" id="news-container-grid">
+          <article class="news-card featured">
+            <div class="news-thumb">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div class="news-content">
+              <span class="news-tag">Mercados</span>
+              <h3>Bitcoin mantiene presión alcista mientras el volumen spot aumenta</h3>
+              <p>
+                Analistas observan una zona clave de liquidez en BTC/USDT mientras los operadores
+                esperan confirmación de tendencia para la siguiente sesión.
+              </p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb">
+              <i class="fa-solid fa-coins"></i>
+            </div>
+
+            <div class="news-content">
+              <span class="news-tag">Altcoins</span>
+              <h3>Solana lidera recuperación entre activos de alta capitalización</h3>
+              <p>
+                El ecosistema SOL muestra fortaleza relativa frente al mercado general, con mayor
+                actividad en protocolos DeFi y volumen minorista.
+              </p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div class="news-content">
+              <span class="news-tag">Macro</span>
+              <h3>Mercados globales esperan nuevas señales de política monetaria</h3>
+              <p>
+                Los inversionistas mantienen atención en tasas, inflación y datos económicos que
+                podrían afectar el apetito por riesgo en criptoactivos.
+              </p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="news-content">
+              <span class="news-tag">Seguridad</span>
+              <h3>Recomendaciones para proteger wallets y cuentas de exchange</h3>
+              <p>
+                Activar 2FA, usar contraseñas únicas y verificar direcciones antes de enviar fondos
+                reduce riesgos operativos comunes.
+              </p>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section id="screen-wallet" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-wallet"></i> Billetera de Activos Central</h2>
+        </div>
+
+        <div class="wallet-summary-box">
+          <div>
+            <span class="small-muted">Balance Total</span>
+            <h2 id="wallet-total">--</h2>
+          </div>
+
+          <button class="btn-primary btn-small" type="button" data-screen="deposit">
+            Fondear cuenta
+          </button>
+        </div>
+
+        <div class="section">
+          <div class="table-wrapper">
+            <table class="coins-table">
+              <thead>
+                <tr>
+                  <th>Activo / Red</th>
+                  <th class="text-right">Balance Total</th>
+                  <th class="text-right">En Earn</th>
+                  <th class="text-right">Valor Mercado</th>
+                </tr>
+              </thead>
+              <tbody id="wallet-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-convert" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-shuffle"></i> Conversión de Activos</h2>
+        </div>
+
+        <div class="form-card">
+          <p class="small-muted">
+            Intercambio inmediato al precio de mercado con cotización simulada en tiempo real.
+          </p>
+
+          <div class="input-group">
+            <label for="convert-from">De</label>
+            <select id="convert-from"></select>
+            <span class="small-muted" id="convert-avail-from">Disponible: --</span>
+          </div>
+
+          <div class="swap-icon">
+            <i class="fa-solid fa-right-left fa-rotate-90"></i>
+          </div>
+
+          <div class="input-group">
+            <label for="convert-to">A</label>
+            <select id="convert-to"></select>
+          </div>
+
+          <div class="input-group">
+            <label for="convert-amount">Cantidad</label>
+            <input type="number" id="convert-amount" step="any" placeholder="0.00" />
+          </div>
+
+          <div class="quote-output-box">
+            <div>Tasa de cambio: <strong id="convert-rate">--</strong></div>
+            <div>Recibirás aprox: <strong id="convert-receive">0.00</strong></div>
+          </div>
+
+          <button class="btn-primary full" id="btn-convert" type="button">
+            Confirmar Intercambio
+          </button>
+
+          <div id="convert-alert" class="alert-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="screen-deposit" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-qrcode"></i> Depósito de Criptoactivos</h2>
+        </div>
+
+        <div class="form-card center">
+          <p class="small-muted">
+            Selecciona la red de transferencia para fondear tu dirección simulada.
+          </p>
+
+          <div class="input-group text-left">
+            <label for="deposit-token-select">Token</label>
+            <select id="deposit-token-select"></select>
+          </div>
+
+          <div class="input-group text-left">
+            <label for="deposit-network">Red Blockchain</label>
+            <select id="deposit-network">
+              <option>Native Mainnet Network</option>
+              <option>BNB Smart Chain BEP20</option>
+              <option>Ethereum ERC20</option>
+              <option>Tron TRC20</option>
+            </select>
+          </div>
+
+          <div class="qr-mock">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+
+          <div class="input-group">
+            <label for="deposit-address-input">Dirección de depósito</label>
+            <div class="inline-input">
+              <input type="text" id="deposit-address-input" readonly />
+              <button class="btn-dark" id="btn-copy-address" type="button">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="btn-faucet" type="button">
+            <i class="fa-solid fa-faucet-drip"></i>
+            Inyectar Faucet +500 USDT
+          </button>
+
+          <div id="deposit-alert" class="alert-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="screen-earn" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-piggy-bank"></i> CryptoMX Earn</h2>
+        </div>
+
+        <div class="earn-grid">
+          <article class="earn-item-card">
+            <div class="earn-head">
+              <h3>USDT Flexible Vault</h3>
+              <span>11.5% APR</span>
+            </div>
+
+            <p class="small-muted">Suscripción líquida. Retira en cualquier momento.</p>
+
+            <input type="number" id="earn-amount-usdt" step="any" placeholder="Monto USDT" />
+
+            <button class="btn-primary full" type="button" data-earn-id="tether" data-apr="0.115">
+              Suscribir Fondos
+            </button>
+          </article>
+
+          <article class="earn-item-card">
+            <div class="earn-head">
+              <h3>BTC Locked 30 Días</h3>
+              <span>4.8% APR</span>
+            </div>
+
+            <p class="small-muted">Bloqueo temporal para optimización de rendimiento.</p>
+
+            <input type="number" id="earn-amount-btc" step="any" placeholder="Monto BTC" />
+
+            <button class="btn-primary full" type="button" data-earn-id="bitcoin" data-apr="0.048">
+              Suscribir Fondos
+            </button>
+          </article>
+        </div>
+
+        <div id="earn-alert" class="alert-box hidden"></div>
+      </section>
+
+      <section id="screen-withdraw" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-building-columns"></i> Retiro Fiat SPEI</h2>
+        </div>
+
+        <div class="form-card">
+          <p class="small-muted">Liquida tu balance simulado a una cuenta bancaria mexicana.</p>
+
+          <div class="input-group">
+            <label for="withdraw-bank">Banco destino</label>
+            <select id="withdraw-bank">
+              <option>BBVA México</option>
+              <option>Citibanamex</option>
+              <option>Santander México</option>
+              <option>Banorte</option>
+              <option>Mercado Pago Wallet</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="withdraw-clabe">CLABE interbancaria</label>
+            <input type="text" id="withdraw-clabe" maxlength="18" placeholder="012180001234567890" />
+          </div>
+
+          <div class="input-group">
+            <label for="withdraw-amount-mxn">Monto a retirar MXN</label>
+            <input type="number" id="withdraw-amount-mxn" step="any" placeholder="0.00" />
+            <span class="small-muted" id="withdraw-max-label">Monto máximo convertible disponible: --</span>
+          </div>
+
+          <button class="btn-sell full" id="btn-withdraw" type="button">
+            Solicitar Transferencia SPEI
+          </button>
+
+          <div id="withdraw-alert" class="alert-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="screen-card" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-credit-card"></i> Tarjeta CryptoMX Visa®</h2>
+        </div>
+
+        <div class="card-flow-layout">
+          <div class="credit-card-preview">
+            <div class="card-row">
+              <strong>CryptoMX</strong>
+              <i class="fa-brands fa-cc-visa"></i>
+            </div>
+
+            <i class="fa-solid fa-microchip card-chip"></i>
+
+            <div class="card-number">**** **** **** 4291</div>
+
+            <div class="card-row card-foot">
+              <span id="preview-card-holder">TU NOMBRE AQUÍ</span>
+              <span>12/31</span>
+            </div>
+          </div>
+
+          <div class="form-card compact">
+            <div class="input-group">
+              <label for="card-holder-input">Nombre completo</label>
+              <input id="card-holder-input" type="text" placeholder="Juan Pérez López" />
+            </div>
+
+            <div class="input-group">
+              <label for="card-curp">CURP</label>
+              <input id="card-curp" type="text" maxlength="18" placeholder="PERL900101HDFRRN01" />
+            </div>
+
+            <div class="input-group">
+              <label for="card-tier">Tipo de tarjeta</label>
+              <select id="card-tier">
+                <option>Débito CryptoMX</option>
+                <option>Crédito respaldado con BTC/ETH</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="card-address">Dirección de entrega</label>
+              <input id="card-address" type="text" placeholder="Av. Paseo de la Reforma 123, CDMX" />
+            </div>
+
+            <button class="btn-primary full" id="btn-card-submit" type="button">
+              Confirmar y Emitir Tarjeta
+            </button>
+
+            <div id="card-alert" class="alert-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-forum" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-comments"></i> Comunidad CryptoMX Square</h2>
+        </div>
+
+        <div class="forum-layout">
+          <div>
+            <div class="forum-new">
+              <textarea
+                id="forum-input"
+                rows="3"
+                placeholder="Comparte tu análisis técnico, sentimiento o dudas de mercado..."
+              ></textarea>
+
+              <div class="forum-actions">
+                <select id="forum-sentiment-select">
+                  <option>Alcista 🚀</option>
+                  <option>Bajista 📉</option>
+                  <option>Neutral ➡️</option>
+                </select>
+
+                <button class="btn-primary btn-small" id="forum-post-btn" type="button">
+                  Publicar Post
+                </button>
+              </div>
+            </div>
+
+            <div class="forum-list" id="forum-list"></div>
+          </div>
+
+          <aside class="forum-sidebar-info">
+            <h3>Tendencias de Debate</h3>
+            <ul>
+              <li><b>#FED_Decision:</b> 4.1k analistas activos</li>
+              <li><b>#BitcoinResistance:</b> volumen alto</li>
+              <li><b>#SolanaEcosystem:</b> sentimiento alcista</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-academy" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2><i class="fa-solid fa-graduation-cap"></i> CryptoMX Classroom</h2>
+        </div>
+
+        <div class="skool-layout">
+          <div class="skool-sidebar">
+            <button class="skool-module-btn active" type="button" data-lesson="basic">
+              <i class="fa-solid fa-book-open"></i>
+              Módulo 1: Básico
+            </button>
+
+            <button class="skool-module-btn" type="button" data-lesson="inter">
+              <i class="fa-solid fa-chart-gantt"></i>
+              Módulo 2: Intermedio
+            </button>
+
+            <button class="skool-module-btn" type="button" data-lesson="adv">
+              <i class="fa-solid fa-brain"></i>
+              Módulo 3: Avanzado
+            </button>
+          </div>
+
+          <div class="skool-content-panel" id="skool-lesson-body"></div>
+        </div>
+      </section>
+
+      <section id="screen-more" class="screen" style="display: none;">
+        <div class="screen-header">
+          <button class="back-btn" type="button" data-screen="home">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2>
+            <i class="fa-solid fa-gears"></i>
+            Seguridad, Transparencia e Inclusión Financiera
+          </h2>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-icon">
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+
+            <h3>Seguridad Operativa</h3>
+
+            <p class="small-muted">
+              2FA, biometría simulada, control de sesiones, protección de cuenta y alertas
+              inteligentes para operaciones dentro del entorno educativo.
+            </p>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon">
+              <i class="fa-solid fa-file-export"></i>
+            </div>
+
+            <h3>Historial Fiscal</h3>
+
+            <p class="small-muted">
+              Exportación simulada de movimientos para reportes educativos, análisis financiero
+              y control de operaciones dentro del sandbox.
+            </p>
+
+            <button class="btn-dark btn-small" type="button">
+              Exportar CSV
+            </button>
+          </article>
+        </div>
+
+        <div class="about-founders-section">
+          <div class="about-founders-header">
+            <span class="about-kicker">Acerca de nosotros</span>
+
+            <h3>Los creadores detrás de CryptoMX</h3>
+
+            <p>
+              CryptoMX nació como una iniciativa académica y tecnológica creada por dos estudiantes
+              de Finanzas con interés en los mercados digitales, la educación financiera y el diseño
+              de plataformas accesibles para nuevos inversionistas.
+            </p>
+          </div>
+
+          <div class="founders-grid no-photos">
+            <article class="founder-card">
+              <div
+                class="founder-avatar founder-photo"
+                aria-hidden="true"
+                style="overflow: hidden; padding: 0;"
+              >
+                <img
+                  src="./Foto lara.png.jpeg
+            "
+                  alt="Foto de Leonardo Lara Gutiérrez"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+                />
+              </div>
+
+              <div class="founder-info">
+                <span class="founder-role">Cofundador · Estrategia y análisis</span>
+
+                <h4>Leonardo Lara Gutiérrez</h4>
+
+                <p class="founder-career">
+                  Estudiante de Finanzas
+                </p>
+
+                <p>
+                  Leonardo participa en CryptoMX desde la parte estratégica del proyecto:
+                  análisis de mercado, estructura financiera, experiencia de usuario y validación
+                  del modelo educativo. Su visión se enfoca en que cualquier persona pueda entender
+                  cómo funcionan los criptoactivos antes de operar con dinero real.
+                </p>
+              </div>
+            </article>
+
+            <article class="founder-card">
+              <div
+                class="founder-avatar founder-photo"
+                aria-hidden="true"
+                style="overflow: hidden; padding: 0;"
+              >
+                <img
+                  src="./Foto diego.png.jpeg"
+                  alt="Foto de Diego Ortega Salazar"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+                />
+              </div>
+
+              <div class="founder-info">
+                <span class="founder-role">Cofundador · Producto y educación financiera</span>
+
+                <h4>Diego Ortega Salazar</h4>
+
+                <p class="founder-career">
+                  Estudiante de Finanzas
+                </p>
+
+                <p>
+                  Diego impulsa la visión de producto, la narrativa educativa y el enfoque práctico
+                  de CryptoMX. Su objetivo es transformar conceptos financieros complejos en una
+                  experiencia clara, visual e interactiva para estudiantes, emprendedores y futuros
+                  inversionistas.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="founders-story">
+            <div class="story-icon">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div>
+              <h4>Nuestra historia</h4>
+
+              <p>
+                La idea de CryptoMX surgió al notar que muchas personas escuchan sobre Bitcoin,
+                exchanges, wallets o trading, pero pocas tienen un espacio seguro para aprender
+                practicando. Por eso decidimos crear un simulador con estética profesional, datos
+                de mercado, operaciones ficticias, cartera digital y recursos educativos. CryptoMX
+                no busca promover riesgo financiero, sino enseñar con claridad cómo se vería una
+                plataforma moderna de activos digitales en un ambiente controlado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="regulatory-block">
+          <h3>Quiénes Somos & Marco del Ecosistema de Prueba</h3>
+
+          <p>
+            CryptoMX Pro es un entorno simulado de tecnología financiera con fines educativos.
+            No realiza captación real, custodia real de recursos, intermediación financiera ni
+            operaciones con dinero real.
+          </p>
+
+          <h4>Cumplimiento Regulatorio Oficial México</h4>
+
+          <p>
+            Todo activo, balance, orden SPEI, rendimiento pasivo o transacción dentro de este portal
+            es una simulación educativa. El objetivo principal es apoyar el aprendizaje sobre mercados,
+            gestión de riesgo, seguridad digital e inclusión financiera.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="chatbot-panel" id="chatbot-panel" aria-hidden="true" style="display: none;">
+      <div class="chatbot-header">
+        <div>
+          <strong><i class="fa-solid fa-robot"></i> Soporte CryptoMX</strong>
+          <br />
+          <span>● En línea</span>
+        </div>
+
+        <button id="close-chatbot" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="chatbot-body" id="chatbot-body"></div>
+
+      <div class="chatbot-faq-quick">
+        <button class="faq-btn" type="button" data-faq="tarjeta">💳 ¿Mi tarjeta?</button>
+        <button class="faq-btn" type="button" data-faq="retiro">🏦 ¿Retiros?</button>
+        <button class="faq-btn" type="button" data-faq="earn">🐷 ¿Earn?</button>
+      </div>
+
+      <div class="chatbot-footer">
+        <input type="text" id="chat-input" placeholder="Escribe tu duda..." />
+        <button id="chat-send" type="button">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <button class="bottom-item active" type="button" data-screen="home">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Mercados</span>
+      </button>
+
+      <button class="bottom-item" type="button" data-screen="convert">
+        <i class="fa-solid fa-shuffle"></i>
+        <span>Convertir</span>
+      </button>
+
+      <button class="bottom-item" type="button" data-screen="forum">
+        <i class="fa-solid fa-comments"></i>
+        <span>Comunidad</span>
+      </button>
+
+      <button class="bottom-item" type="button" data-screen="academy">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Academy</span>
+      </button>
+
+      <button class="bottom-item" type="button" data-screen="more">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Seguridad / Más</span>
+      </button>
+    </footer>
+
+    <div class="notifications-panel" id="notifications-panel" aria-hidden="true">
+      <div class="notifications-head">
+        <h3><i class="fa-regular fa-bell"></i> Notificaciones</h3>
+        <button class="notifications-clear" id="notifications-clear" type="button">
+          Marcar leídas
+        </button>
+      </div>
+
+      <div class="notifications-list">
+        <article class="notification-item">
+          <div class="notification-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+
+          <div class="notification-content">
+            <strong>BTC/USDT actualizó precio</strong>
+            <p>El feed de mercado se sincronizó correctamente con datos simulados.</p>
+            <span class="notification-time">Hace 2 min</span>
+          </div>
+        </article>
+
+        <article class="notification-item">
+          <div class="notification-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <div class="notification-content">
+            <strong>Wallet disponible</strong>
+            <p>Tu balance sandbox está listo para operar dentro de CryptoMX.</p>
+            <span class="notification-time">Hace 8 min</span>
+          </div>
+        </article>
+
+        <article class="notification-item">
+          <div class="notification-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div class="notification-content">
+            <strong>Modo seguro activo</strong>
+            <p>La simulación educativa mantiene operaciones sin fondos reales.</p>
+            <span class="notification-time">Hace 15 min</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal">
+        <h3>Iniciar Sesión Seguro</h3>
+        <p class="small-muted">Entorno de Simulación Protegido CryptoMX.</p>
+
+        <form id="login-form">
+          <label>
+            Correo Electrónico
+            <input type="email" id="login-email" required placeholder="tu_usuario@correo.com" />
+          </label>
+
+          <label>
+            Contraseña Operativa
+            <input type="password" id="login-password" required placeholder="******" />
+          </label>
+
+          <button type="submit" class="btn-primary full">
+            Continuar Autenticación
+          </button>
+        </form>
+
+        <button class="modal-close" id="login-close" type="button">Cerrar</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="twofa-modal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal">
+        <h3>Verificación 2FA</h3>
+        <p class="small-muted">Ingresa cualquier código de 6 dígitos para validar.</p>
+
+        <input class="twofa-input" type="text" id="twofa-code" maxlength="6" placeholder="000000" />
+
+        <button class="btn-primary full" id="twofa-confirm" type="button">
+          Verificar Token
+        </button>
+
+        <button class="modal-close" id="twofa-close" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
